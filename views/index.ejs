@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Master Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+               background: #020617; color: white; overflow: hidden;
+        }
+
+        .chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            width: 500px; height: 500px;
+            border: 10px solid #1e293b;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .square { 
+            display: flex; align-items: center; justify-content: center; width: 62.5px; height: 62.5px; 
+        }
+
+        .square.light {
+            background-color: #f1f5f9;
+        }
+
+        .square.dark { 
+            background-color: #475569; 
+        }
+        
+        .piece { 
+            font-size: 48px; cursor: grab; user-select: none;
+        }
+
+        .piece.white { 
+            color: white; filter: drop-shadow(0 2px 2px black); 
+        }
+
+        .piece.black {
+             color: black; 
+        }
+        
+        /* Effects */
+        .flipped { 
+            transform: rotate(180deg); 
+        }
+
+        .flipped .piece { 
+            transform: rotate(180deg); 
+        }
+        
+        /* Check Glow (Red) */
+        .in-check { 
+            box-shadow: 0 0 30px #ef4444 !important; border-color: #ef4444 !important; 
+        }
+        
+        /* Checkmate Glow (Golden/Winner) */
+        .checkmate-glow { 
+            box-shadow: 0 0 60px #f59e0b !important; 
+            border-color: #f59e0b !important; 
+            filter: grayscale(0.5); /* Thoda purana look game khatam hone par */
+        }
+
+        .check-text {
+             color: #f87171; font-weight: bold; animation: blink 0.6s infinite; 
+        }
+
+        .mate-text { 
+            color: #f59e0b; font-weight: 800; text-shadow: 0 0 10px #f59e0b;
+        }
+        
+        @keyframes blink { 
+            0%, 100% { opacity: 1; } 50% { opacity: 0.2; } 
+        }
+        
+    </style>
+
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen">
+    <div class="mb-6 text-center">
+        <h1 class="text-5xl font-black italic text-emerald-500 tracking-tighter">CHESS MASTER</h1>
+    </div>
+    
+    <div class="chessboard"></div>
+
+    <div id="status" class="mt-10 px-8 py-4 bg-slate-900 rounded-2xl border border-slate-700 font-mono text-lg shadow-2xl flex items-center gap-6">
+        Setting up board...
+    </div>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="/js/chessgame.js"></script>
+</body>
+</html>
